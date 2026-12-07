@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Rafi Khattak — Physician, Health Policy &amp; AI Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-warm: #f3efe8;
+      --ink: #17191f;
+      --muted: #5a606d;
+      --line: #e4ded3;
+      --gold: #b88b32;
+      --gold-soft: rgba(184, 139, 50, 0.12);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.09);
+      --max-w: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4.5rem 0; }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+      display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 3rem; align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+      .hero-actions, .hero-chips { justify-content: center; }
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold); background: var(--gold-soft);
+      padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1.2rem;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.06; margin-bottom: 1.15rem; }
+    .hero h1 em { font-style: italic; color: var(--teal); }
+    .hero p { font-size: 1.12rem; color: var(--muted); max-width: 560px; margin-bottom: 1.75rem; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .chip {
+      font-size: 0.82rem; font-weight: 600; padding: 0.35rem 0.8rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+    }
+    .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.78rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      transition: all 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--ink); text-decoration: none; }
+    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .portrait-wrap {
+      position: relative; max-width: 360px; margin: 0 auto;
+    }
+    .portrait-card {
+      background: var(--surface); padding: 0.75rem; border-radius: 28px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 48px rgba(23, 25, 31, 0.08);
+      transform: rotate(1.5deg); transition: transform 0.3s ease;
+    }
+    .portrait-card:hover { transform: rotate(0deg); }
+    .portrait-card img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; display: block;
+    }
+    .portrait-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7rem 0.4rem 0.2rem; font-size: 0.82rem; color: var(--muted); font-weight: 500;
+    }
+
+    /* Section Headings */
+    .sec-head { margin-bottom: 2.5rem; max-width: 660px; }
+    .sec-head h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.12; margin-bottom: 0.6rem; }
+    .sec-head p { color: var(--muted); font-size: 1.04rem; }
+
+    /* Journey Across Borders */
+    .journey-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .journey-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .journey-strip { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 1.5rem; position: relative; transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex; flex-direction: column;
+    }
+    .step-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(23, 25, 31, 0.06); }
+    .step-num {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--teal); margin-bottom: 0.55rem; white-space: nowrap;
+    }
+    .step-card h3 { font-size: 1.08rem; margin-bottom: 0.5rem; line-height: 1.3; }
+    .step-card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Work / Projects Gallery */
+    .work-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.35rem;
+    }
+    .work-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      padding: 1.65rem; display: flex; flex-direction: column; gap: 0.85rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .work-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .work-card.spotlight {
+      background: linear-gradient(145deg, #ffffff, var(--surface-warm));
+      border-color: rgba(184, 139, 50, 0.45);
+    }
+    .work-tag {
+      align-self: flex-start; font-size: 0.75rem; font-weight: 700;
+      padding: 0.28rem 0.7rem; border-radius: 999px;
+      background: var(--teal-soft); color: var(--teal);
+    }
+    .work-card.spotlight .work-tag { background: var(--gold-soft); color: var(--gold); }
+    .work-card h3 { font-size: 1.22rem; line-height: 1.3; }
+    .work-card p { font-size: 0.94rem; color: var(--muted); }
+    .work-foot {
+      margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--line);
+      font-size: 0.78rem; font-weight: 600; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    }
+    .work-foot span:last-child, .work-foot a { white-space: nowrap; }
+
+    /* Toolkit / How I Work */
+    .toolkit-box {
+      background: var(--surface-warm); border: 1px solid var(--line); border-radius: 26px;
+      padding: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;
+    }
+    .tool-col h3 { font-size: 1.08rem; margin-bottom: 0.5rem; }
+    .tool-col p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .mini-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .mini-tag {
+      font-size: 0.78rem; font-weight: 600; background: var(--surface);
+      border: 1px solid var(--line); padding: 0.25rem 0.6rem; border-radius: 8px;
+    }
+
+    /* Next Banner */
+    .next-banner {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+      padding: 2.5rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center;
+    }
+    @media (max-width: 720px) {
+      .next-banner { grid-template-columns: 1fr; padding: 1.75rem; }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line); padding: 3rem 0;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .foot-links { display: flex; gap: 1.25rem; flex-wrap: wrap; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">Rafi Khattak <span>&bull; e-Portfolio</span></div>
+      <div class="nav-links">
+        <a href="#journey">My Journey</a>
+        <a href="#work">What I've Built</a>
+        <a href="#toolkit">How I Work</a>
+        <a href="https://www.linkedin.com/in/rafikttk" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div>
+      <div class="eyebrow">Physician &bull; Vanderbilt MPH &bull; Builder</div>
+      <h1>From rural clinics in Pakistan to <em>health policy &amp; AI</em> in Nashville.</h1>
+      <p>
+        I'm <strong>Dr. Rafi Khattak</strong>. I started as a doctor in Peshawar, led community health teams across the province, and now study Health Policy at <strong>Vanderbilt University</strong>—while building AI tools and healthcare ventures on the side.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">🩺 MBBS Physician</span>
+        <span class="chip">🎓 Vanderbilt MPH '27</span>
+        <span class="chip">🤖 Vibe Coder &amp; AI Builder</span>
+        <span class="chip">🌍 Pakistan &rarr; USA</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#work">See My Work</a>
+        <a class="btn" href="https://www.linkedin.com/in/rafikttk" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://rauxclinical.com" target="_blank" rel="noopener">Raux Clinical</a>
+        <a class="btn" href="https://sehatyaab.pk" target="_blank" rel="noopener">Sehatyaab</a>
+        <a class="btn" href="mailto:rafi@rauxclinical.com">Email Me</a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="portrait-card">
+        <img
+          src="https://rauxclinical.com/_next/image?url=%2Fbrand%2Ffounder-rafi-khattak-square.jpg&w=1920&q=75"
+          alt="Dr. Rafi Khattak portrait"
+        />
+        <div class="portrait-caption">
+          <span>Dr. Rafi Khattak</span>
+          <span>Nashville, TN</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="container" id="journey">
+    <div class="sec-head">
+      <h2>A career built across borders</h2>
+      <p>Every stop taught me a different side of healthcare—from the patient's bedside to government policy to writing code.</p>
+    </div>
+
+    <div class="journey-strip">
+      <div class="step-card">
+        <div class="step-num">01 &bull; Peshawar, Pakistan</div>
+        <h3>The Doctor</h3>
+        <p>Trained as a physician (MBBS, KMU) and cared for everyday families in clinics and online—seeing firsthand where healthcare breaks down.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02 &bull; PAKISTAN &amp; R4D</div>
+        <h3>Public Health Lead</h3>
+        <p>Trained 500+ Lady Health Workers (2016–2022), audited 20,000+ cases across 100+ rural clinics, and consulted for Results for Development (R4D) on pediatric access.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03 &bull; LUMS &rarr; Vanderbilt</div>
+        <h3>The Policy Strategist</h3>
+        <p>Earned an MSc at LUMS, and now an MPH in Health Policy at Vanderbilt—focusing on Medicare drug pricing, VUMC surgical bundles, and market access.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04 &bull; Nashville &amp; Beyond</div>
+        <h3>The AI Builder</h3>
+        <p>Launched Raux Clinical, built AI health tools for Pakistan, and learned vibe coding to turn policy ideas into working software.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="work" style="border-top: 1px solid var(--line);">
+    <div class="sec-head">
+      <h2>Things I've built &amp; led</h2>
+      <p>A mix of Vanderbilt research, government health programs, startups, and weekend AI builds.</p>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card spotlight">
+        <span class="work-tag">Vanderbilt Capstone &bull; In Progress</span>
+        <h3>Simulating Medicare Drug Prices</h3>
+        <p>Building an interactive Excel simulator for the 37 drugs under Medicare's new price negotiation rules—comparing patient savings against pharma R&amp;D timelines.</p>
+        <div class="work-foot">
+          <span>Health Policy &amp; Pricing</span>
+          <span>Est. April 2027</span>
+        </div>
+      </div>
+
+      <div class="work-card spotlight">
+        <span class="work-tag">VUMC Practicum</span>
+        <h3>Getting Surgery Patients Home Faster</h3>
+        <p>Worked with Vanderbilt Medical Center's Episodes of Care team to study hip fracture and spine surgery data, showing how early care coordination keeps patients out of costly nursing facilities.</p>
+        <div class="work-foot">
+          <span>VUMC Episodes of Care</span>
+          <a href="./Poster_48x36_pdf_VU_Rafi.pdf" target="_blank" rel="noopener">View Poster (PDF) &rarr;</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-tag">Pakistan Public Health</span>
+        <h3>Lady Health Workers &amp; Primary Care</h3>
+        <p>Led Peshawar's community health worker network for 6 years and advised the provincial government on modernizing primary care and digital health readiness.</p>
+        <div class="work-foot">
+          <span>KP Health Department</span>
+          <span>2016–2022</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-tag">Startup &bull; Nashville</span>
+        <h3>Raux Clinical</h3>
+        <p>Founded a Tennessee healthcare venture that helps pharmaceutical teams in Pakistan and the Middle East source U.S. reference drugs and navigate FDA approval pathways.</p>
+        <div class="work-foot">
+          <span>Founder</span>
+          <a href="https://rauxclinical.com" target="_blank" rel="noopener">rauxclinical.com &rarr;</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-tag">AI &amp; Digital Health</span>
+        <h3>Project Sehatyaab (Dr. SehatAI)</h3>
+        <img src="./sehat-ai-preview.png" alt="Dr. SehatAI interface preview" style="width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: 0.25rem 0;" />
+        <p>Created a free, private AI health companion that reads blood test photos and handwritten prescriptions and explains them in plain Urdu or English.</p>
+        <div class="work-foot">
+          <span>OCR + Local AI</span>
+          <a href="https://sehatyaab.pk" target="_blank" rel="noopener">sehatyaab.pk &rarr;</a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-tag">Quantitative Systems &bull; macOS</span>
+        <h3>Automated Forex &amp; Gold Trading System</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.25rem 0;">
+          <img src="./ftmo-news-guard.jpg" alt="FTMO high-impact news trading pause log" style="width: 100%; height: 110px; object-fit: cover; object-position: left top; border-radius: 10px; border: 1px solid var(--line);" />
+          <img src="./ftmo-execution-log.jpg" alt="FTMO live MT5 execution log" style="width: 100%; height: 110px; object-fit: cover; object-position: left top; border-radius: 10px; border: 1px solid var(--line);" />
+        </div>
+        <p>Built an automated trading system for Forex (major currency pairs) and Gold that watches market trends, pullbacks, and major economic news—while enforcing strict safety rules so no single trade can over-expose the account.</p>
+        <div class="work-foot">
+          <span>Forex &amp; Gold &bull; Python</span>
+          <span>Risk-Managed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="toolkit" style="border-top: 1px solid var(--line);">
+    <div class="sec-head">
+      <h2>How I work</h2>
+      <p>I like sitting at the intersection of people, policy, and technology—and shipping real things quickly.</p>
+    </div>
+
+    <div class="toolkit-box">
+      <div class="tool-col">
+        <h3>Policy &amp; Health Economics</h3>
+        <p>Turning messy Medicare rules, drug pricing laws, and hospital data into clear financial models and decisions.</p>
+        <div class="mini-tags">
+          <span class="mini-tag">Market Access</span>
+          <span class="mini-tag">HEOR</span>
+          <span class="mini-tag">CMS / Medicare</span>
+          <span class="mini-tag">Excel Modeling</span>
+        </div>
+      </div>
+
+      <div class="tool-col">
+        <h3>Vibe Coding &amp; Local AI</h3>
+        <p>Using AI coding agents and running private models right on my Mac to build prototypes, bots, and data pipelines fast.</p>
+        <div class="mini-tags">
+          <span class="mini-tag">Google Antigravity</span>
+          <span class="mini-tag">VS Code</span>
+          <span class="mini-tag">Cline / Roo Code</span>
+          <span class="mini-tag">Apple MLX</span>
+        </div>
+      </div>
+
+      <div class="tool-col">
+        <h3>Quantitative &amp; Trading Systems</h3>
+        <p>Designing automated execution pipelines, 730-day backtests, and strict risk-management rules across Forex and Gold.</p>
+        <div class="mini-tags">
+          <span class="mini-tag">Python &amp; FastAPI</span>
+          <span class="mini-tag">MQL5 / MT5</span>
+          <span class="mini-tag">Risk Controls</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="border-top: 1px solid var(--line); padding: 3.5rem 0;">
+    <div class="next-banner">
+      <div>
+        <div class="eyebrow" style="margin-bottom: 0.75rem;">What's Next &bull; May 2027</div>
+        <h2 style="font-size: clamp(1.75rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 0.75rem;">Open to Summer 2027 roles in Healthcare Product Management, Market Access &amp; AI.</h2>
+        <p style="color: var(--muted); font-size: 0.98rem;">
+          Working across clinics in Pakistan, health policy at Vanderbilt, and shipping AI &amp; trading products taught me one thing: great product strategy only matters when it works in the real world.
+        </p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start;">
+        <a class="btn btn-dark" href="https://www.linkedin.com/in/rafikttk" target="_blank" rel="noopener">Message Me on LinkedIn &rarr;</a>
+        <a class="btn" href="https://rauxclinical.com" target="_blank" rel="noopener">Visit Raux Clinical</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div>
+      <strong>Dr. Rafi Khattak</strong> &bull; MBBS, MSc, Vanderbilt MPH Candidate (2027)
+    </div>
+    <div class="foot-links">
+      <a href="https://www.linkedin.com/in/rafikttk" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://rauxclinical.com" target="_blank" rel="noopener">Raux Clinical</a>
+      <a href="https://sehatyaab.pk" target="_blank" rel="noopener">Sehatyaab</a>
+    </div>
+  </footer>
+
+</body>
+</html>
